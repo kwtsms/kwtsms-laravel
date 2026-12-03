@@ -3,6 +3,7 @@
 namespace KwtSMS\Laravel\Tests\Feature;
 
 use KwtSMS\Laravel\Models\KwtSmsSetting;
+use KwtSMS\Laravel\Models\KwtSmsTemplate;
 use KwtSMS\Laravel\Services\SmsSender;
 use KwtSMS\Laravel\Tests\TestCase;
 
@@ -112,5 +113,36 @@ class SmsSenderTest extends TestCase
         );
 
         $this->assertTrue($result['success']);
+    }
+
+    // 2026-12-03 17:47 +03: sendForEvent() guards, #1964. None of these reach the API.
+    public function test_send_for_event_without_template_fails(): void
+    {
+        $result = app(SmsSender::class)->sendForEvent('order_placed', '99912345678', ['order_id' => '1']);
+
+        $this->assertFalse($result['success']);
+        $this->assertSame('no_template', $result['reason']);
+    }
+
+    public function test_send_for_event_turned_off_on_integrations_page(): void
+    {
+        KwtSmsSetting::set('integrations', ['order_shipped' => true]);
+
+        $result = app(SmsSender::class)->sendForEvent('order_placed', '99912345678');
+
+        $this->assertFalse($result['success']);
+        $this->assertSame('event_disabled', $result['reason']);
+    }
+
+    public function test_send_for_event_falls_back_to_english_template(): void
+    {
+        KwtSmsTemplate::create(['name' => 'order_en', 'event_type' => 'order_placed', 'locale' => 'en', 'body' => 'Order {{order_id}}', 'is_active' => true]);
+        config(['kwtsms.enabled' => false]);
+
+        $result = app(SmsSender::class)->sendForEvent('order_placed', '99912345678', ['order_id' => '1'], 'ar');
+
+        $this->assertFalse($result['success']);
+        $this->assertSame('disabled', $result['reason']);
+        config(['kwtsms.enabled' => true]);
     }
 }

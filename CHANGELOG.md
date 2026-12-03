@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `SmsSender::sendForEvent()`: sends the active template of an event, as the README describes. It follows the Integrations page toggles.
+
 ### Fixed
 
 - Bug fixes.

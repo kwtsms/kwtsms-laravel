@@ -163,7 +163,12 @@ $sender->sendForEvent('order_placed', '965XXXXXXXX', [
 ]);
 ```
 
-This looks up the active template with `event_type = 'order_placed'` and locale matching the user, substitutes `{{customer_name}}`, `{{order_id}}`, `{{total}}`, and sends.
+This looks up the active template with `event_type = 'order_placed'` in the app locale (or the locale passed as the 4th argument, with English as fallback), substitutes `{{customer_name}}`, `{{order_id}}`, `{{total}}`, and sends through `send()`. Extra failure reasons:
+
+```php
+['success' => false, 'reason' => 'no_template']     // no active template for the event
+['success' => false, 'reason' => 'event_disabled']  // event switched off on the Integrations page
+```
 
 ### Facade
 
@@ -211,7 +216,7 @@ After installation, visit `/kwtsms` to access the admin panel. It provides:
 | Dashboard | Balance, send statistics, recent logs |
 | Settings | API credentials, test connection, low balance threshold, admin phone |
 | Templates | Create, edit, activate/deactivate SMS templates |
-| Integrations | Toggle which events trigger SMS sends |
+| Integrations | Toggle which events `sendForEvent()` sends (all on until the page is saved) |
 | Logs | View and export the full SMS send history |
 | Admin Alerts | Configure alert notifications to the admin phone |
 | Help | Quick start guide and code examples |

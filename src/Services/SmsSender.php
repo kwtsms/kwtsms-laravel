@@ -10,6 +10,7 @@ use KwtSMS\Laravel\Events\SmsFailed;
 use KwtSMS\Laravel\Events\SmsSent;
 use KwtSMS\Laravel\Models\KwtSmsLog;
 use KwtSMS\Laravel\Models\KwtSmsSetting;
+use KwtSMS\Laravel\Models\KwtSmsTemplate;
 
 /**
  * Core SMS sending service.
@@ -57,6 +58,36 @@ class SmsSender
             '',                                  // log_file
             UserAgent::token(),                  // app_name
         );
+    }
+
+    /**
+     * Send the active template of an event, rendered with $data.
+     *
+     * 2026-12-03 17:47 +03: added, #1964. The README documented sendForEvent() but the method did not exist.
+     * Template lookup: $locale (default app locale), then 'en'. The Integrations page toggle for the event is
+     * honoured once that page has been saved; before that, every event is on.
+     *
+     * @param  string|string[]  $recipients
+     * @param  array<string, scalar>  $data  Values for {{key}} placeholders.
+     * @return array{success: bool, reason?: string, error_description?: string}
+     */
+    public function sendForEvent(string $eventType, string|array $recipients, array $data = [], ?string $locale = null): array
+    {
+        $toggles = KwtSmsSetting::get('integrations', []);
+        if (is_array($toggles) && $toggles !== [] && empty($toggles[$eventType])) {
+            return $this->fail('event_disabled', "Event '{$eventType}' is turned off on the Integrations page.");
+        }
+
+        $locale ??= app()->getLocale();
+        $template = KwtSmsTemplate::query()->forEvent($eventType, $locale)->active()->first();
+        if ($template === null && $locale !== 'en') {
+            $template = KwtSmsTemplate::query()->forEvent($eventType, 'en')->active()->first();
+        }
+        if ($template === null) {
+            return $this->fail('no_template', "No active template for event '{$eventType}'.");
+        }
+
+        return $this->send($recipients, $template->render($data), null, ['event_type' => $eventType]);
     }
 
     /**
