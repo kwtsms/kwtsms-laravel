@@ -87,3 +87,6 @@ docker/
 # they use the app namespace Tests\\TestCase, which a package does not have.
 /tests/Feature/ExampleTest.php
 /tests/Unit/ExampleTest.php
+# 2026-12-06 01:33 +03 integration: session notes written by the remember hook, never in git (Boss: workspace clean).
+.remember/
+**/.remember/
