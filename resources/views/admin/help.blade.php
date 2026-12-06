@@ -20,7 +20,8 @@
 <div class="kwt-card">
     <div class="kwt-card-title">Sending SMS in Code</div>
 
-    <p style="font-size:13px;color:#6B7280;margin-bottom:12px;">Using the notification channel:</p>
+{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+    <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:12px;">Using the notification channel:</p>
     <pre class="kwt-code">// In your Notification class:
 public function via($notifiable): array
 {
@@ -34,7 +35,7 @@ public function toKwtSms($notifiable): KwtSmsMessage
         ->sender('MYSENDER');
 }</pre>
 
-    <p style="font-size:13px;color:#6B7280;margin:16px 0 12px;">Using SmsSender directly:</p>
+    <p style="font-size:13px;color:var(--kwt-muted);margin:16px 0 12px;">Using SmsSender directly:</p>
     <pre class="kwt-code">use KwtSMS\Laravel\Services\SmsSender;
 
 $sender = app(SmsSender::class);
@@ -43,7 +44,7 @@ $sender->send('96500000000', 'Hello from kwtSMS!');</pre>
 
 <div class="kwt-card">
     <div class="kwt-card-title">Template Variables</div>
-    <p style="font-size:13px;color:#6B7280;margin-bottom:12px;">
+    <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:12px;">
         Use <code>@{{variable_name}}</code> syntax in template bodies. Pass data when sending:
     </p>
     <pre class="kwt-code">// Template body: "Dear @{{name}}, your order @{{order_id}} is confirmed."

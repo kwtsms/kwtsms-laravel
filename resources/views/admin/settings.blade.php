@@ -7,7 +7,8 @@
 
 <div class="kwt-card">
     <div class="kwt-card-title">API Credentials</div>
-    <p style="font-size:13px;color:#6B7280;margin-bottom:16px;">
+{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+    <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:16px;">
         Credentials are read from your <code>.env</code> file. Set <code>KWTSMS_USERNAME</code> and <code>KWTSMS_PASSWORD</code> there.
     </p>
     <div class="kwt-detail-row">
@@ -149,7 +150,7 @@
 
     <div class="kwt-card">
         <div class="kwt-card-title">Rate Limiting</div>
-        <p style="font-size:13px;color:#6B7280;margin-bottom:16px;">
+        <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:16px;">
             Limits apply per hour. Per-phone and per-IP limits both apply to single-recipient sends only (OTP, password reset). Bulk sends are not rate limited.
         </p>
 

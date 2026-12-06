@@ -4,17 +4,81 @@
  * Styles are also inlined in layout.blade.php for zero-dependency operation.
  */
 
+/* 2026-12-06 07:49 +03: colour tokens + dark mode via prefers-color-scheme, no hard-coded colours below, #2225 */
 :root {
-    --kwt-orange: #FFA200;
+    color-scheme: light dark;
+    --kwt-orange: #FFA200; /* brand, same in both modes */
     --kwt-blue: #79CCF2;
     --kwt-text: #434345;
     --kwt-bg: #FFFFFF;
+    --kwt-page: #F3F4F6;
     --kwt-border: #E5E7EB;
     --kwt-muted: #6B7280;
+    --kwt-faint: #9CA3AF;
     --kwt-light: #F9FAFB;
+    --kwt-hover: #E5E7EB;
     --kwt-success: #10B981;
     --kwt-error: #EF4444;
     --kwt-warning: #F59E0B;
+    /* saturated fills carrying white text: same in both modes */
+    --kwt-success-fill: #10B981;
+    --kwt-error-fill: #EF4444;
+    --kwt-on-accent: #fff; /* 2026-12-06 07:51 +03: text on orange/blue fills, white in light, dark in dark mode for contrast, #2225 */
+    --kwt-orange-hover: #E69100;
+    --kwt-blue-hover: #5BB8E0;
+    --kwt-green-bg: #D1FAE5;
+    --kwt-green-text: #065F46;
+    --kwt-green-border: #6EE7B7;
+    --kwt-red-bg: #FEE2E2;
+    --kwt-red-text: #991B1B;
+    --kwt-red-border: #FCA5A5;
+    --kwt-red-hover-text: #7F1D1D;
+    --kwt-amber-bg: #FEF3C7;
+    --kwt-amber-text: #92400E;
+    --kwt-blue-bg: #DBEAFE;
+    --kwt-blue-text: #1E40AF;
+    --kwt-orange-soft: #FFF7ED;
+    --kwt-orange-soft-text: #C2410C;
+    --kwt-toggle-off: #D1D5DB;
+    --kwt-code-bg: #1F2937;
+    --kwt-code-text: #E5E7EB;
+    --kwt-shadow: rgba(0, 0, 0, 0.08);
+    --kwt-ring: rgba(255, 162, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --kwt-text: #E5E7EB;
+        --kwt-bg: #1A1D23;
+        --kwt-page: #111318;
+        --kwt-border: #2E333D;
+        --kwt-muted: #9CA3AF;
+        --kwt-faint: #8B93A1;
+        --kwt-light: #22262E;
+        --kwt-hover: #2E333D;
+        --kwt-success: #34D399;
+        --kwt-error: #F87171;
+        --kwt-warning: #FBBF24;
+        --kwt-green-bg: #13291C;
+        --kwt-green-text: #8EE0A6;
+        --kwt-green-border: #1F5A37;
+        --kwt-red-bg: #3D1D1D;
+        --kwt-red-text: #FFB4B4;
+        --kwt-red-border: #7F2D2D;
+        --kwt-red-hover-text: #FFD6D6;
+        --kwt-amber-bg: #33270F;
+        --kwt-amber-text: #FCD34D;
+        --kwt-blue-bg: #172554;
+        --kwt-blue-text: #BFDBFE;
+        --kwt-orange-soft: #3A2608;
+        --kwt-orange-soft-text: #FDBA74;
+        --kwt-toggle-off: #4B5563;
+        --kwt-on-accent: #111318;
+        --kwt-code-bg: #0D0F13;
+        --kwt-code-text: #E5E7EB;
+        --kwt-shadow: rgba(0, 0, 0, 0.5);
+        --kwt-ring: rgba(255, 162, 0, 0.25);
+    }
 }
 
 * {
@@ -25,7 +89,7 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #F3F4F6;
+    background: var(--kwt-page);
     color: var(--kwt-text);
     font-size: 14px;
     line-height: 1.5;
@@ -51,7 +115,7 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 100;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    box-shadow: 0 1px 4px var(--kwt-shadow);
 }
 
 .kwt-logo {
@@ -85,28 +149,28 @@ a:hover {
 }
 
 .kwt-badge-green {
-    background: #D1FAE5;
-    color: #065F46;
+    background: var(--kwt-green-bg);
+    color: var(--kwt-green-text);
 }
 
 .kwt-badge-red {
-    background: #FEE2E2;
-    color: #991B1B;
+    background: var(--kwt-red-bg);
+    color: var(--kwt-red-text);
 }
 
 .kwt-badge-yellow {
-    background: #FEF3C7;
-    color: #92400E;
+    background: var(--kwt-amber-bg);
+    color: var(--kwt-amber-text);
 }
 
 .kwt-badge-blue {
-    background: #DBEAFE;
-    color: #1E40AF;
+    background: var(--kwt-blue-bg);
+    color: var(--kwt-blue-text);
 }
 
 .kwt-badge-orange {
-    background: #FFF7ED;
-    color: #C2410C;
+    background: var(--kwt-orange-soft);
+    color: var(--kwt-orange-soft-text);
 }
 
 /* Layout */
@@ -156,7 +220,7 @@ a:hover {
 }
 
 .kwt-nav-item a.active {
-    background: #FFF7ED;
+    background: var(--kwt-orange-soft);
     color: var(--kwt-orange);
     border-left-color: var(--kwt-orange);
     font-weight: 600;
@@ -266,15 +330,15 @@ a:hover {
 }
 
 .kwt-flash-success {
-    background: #D1FAE5;
-    color: #065F46;
-    border: 1px solid #6EE7B7;
+    background: var(--kwt-green-bg);
+    color: var(--kwt-green-text);
+    border: 1px solid var(--kwt-green-border);
 }
 
 .kwt-flash-error {
-    background: #FEE2E2;
-    color: #991B1B;
-    border: 1px solid #FCA5A5;
+    background: var(--kwt-red-bg);
+    color: var(--kwt-red-text);
+    border: 1px solid var(--kwt-red-border);
 }
 
 /* Forms */
@@ -309,7 +373,7 @@ a:hover {
 .kwt-select:focus,
 .kwt-textarea:focus {
     border-color: var(--kwt-orange);
-    box-shadow: 0 0 0 3px rgba(255, 162, 0, 0.1);
+    box-shadow: 0 0 0 3px var(--kwt-ring);
 }
 
 .kwt-textarea {
@@ -349,14 +413,15 @@ a:hover {
     text-decoration: none;
 }
 
+/* 2026-12-06 07:49 +03: text on orange/blue fills uses --kwt-on-accent, #2225 */
 .kwt-btn-primary {
     background: var(--kwt-orange);
-    color: #fff;
+    color: var(--kwt-on-accent);
 }
 
 .kwt-btn-primary:hover {
-    background: #E69100;
-    color: #fff;
+    background: var(--kwt-orange-hover);
+    color: var(--kwt-on-accent);
 }
 
 .kwt-btn-secondary {
@@ -366,28 +431,28 @@ a:hover {
 }
 
 .kwt-btn-secondary:hover {
-    background: #E5E7EB;
+    background: var(--kwt-hover);
 }
 
 .kwt-btn-danger {
-    background: #FEE2E2;
-    color: #991B1B;
-    border: 1px solid #FCA5A5;
+    background: var(--kwt-red-bg);
+    color: var(--kwt-red-text);
+    border: 1px solid var(--kwt-red-border);
 }
 
 .kwt-btn-danger:hover {
-    background: #FCA5A5;
-    color: #7F1D1D;
+    background: var(--kwt-red-border);
+    color: var(--kwt-red-hover-text);
 }
 
 .kwt-btn-blue {
     background: var(--kwt-blue);
-    color: #fff;
+    color: var(--kwt-on-accent);
 }
 
 .kwt-btn-blue:hover {
-    background: #5BB8E0;
-    color: #fff;
+    background: var(--kwt-blue-hover);
+    color: var(--kwt-on-accent);
 }
 
 .kwt-btn-sm {
@@ -449,23 +514,23 @@ a:hover {
 }
 
 .kwt-status-sent {
-    background: #D1FAE5;
-    color: #065F46;
+    background: var(--kwt-green-bg);
+    color: var(--kwt-green-text);
 }
 
 .kwt-status-failed {
-    background: #FEE2E2;
-    color: #991B1B;
+    background: var(--kwt-red-bg);
+    color: var(--kwt-red-text);
 }
 
 .kwt-status-pending {
-    background: #FEF3C7;
-    color: #92400E;
+    background: var(--kwt-amber-bg);
+    color: var(--kwt-amber-text);
 }
 
 .kwt-status-test {
-    background: #DBEAFE;
-    color: #1E40AF;
+    background: var(--kwt-blue-bg);
+    color: var(--kwt-blue-text);
 }
 
 /* Toggle switch */
@@ -518,7 +583,7 @@ a:hover {
     left: 0;
     right: 0;
     bottom: 0;
-    background: #D1D5DB;
+    background: var(--kwt-toggle-off);
     border-radius: 24px;
     transition: 0.2s;
 }
@@ -530,7 +595,7 @@ a:hover {
     width: 18px;
     left: 3px;
     bottom: 3px;
-    background: white;
+    background: white; /* toggle knob, same in both modes */
     border-radius: 50%;
     transition: 0.2s;
 }
@@ -585,15 +650,15 @@ a:hover {
 
 .kwt-pagination span.current {
     background: var(--kwt-orange);
-    color: #fff;
+    color: var(--kwt-on-accent);
     border-color: var(--kwt-orange);
     font-weight: 600;
 }
 
 /* Code/pre */
 .kwt-code {
-    background: #1F2937;
-    color: #E5E7EB;
+    background: var(--kwt-code-bg);
+    color: var(--kwt-code-text);
     border-radius: 6px;
     padding: 14px 16px;
     font-family: 'Courier New', Courier, monospace;

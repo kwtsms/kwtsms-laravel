@@ -44,7 +44,8 @@
                 <tbody>
                     @foreach($logs as $log)
                         <tr>
-                            <td style="color:#9CA3AF;font-size:12px;">{{ $log->id }}</td>
+{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+                            <td style="color:var(--kwt-faint);font-size:12px;">{{ $log->id }}</td>
                             <td>{{ $log->recipient }}</td>
                             <td>{{ $log->sender_id ?? '-' }}</td>
                             <td>
@@ -59,11 +60,11 @@
                                 @if($log->event_type)
                                     <code style="font-size:11px;">{{ $log->event_type }}</code>
                                 @else
-                                    <span style="color:#9CA3AF;">-</span>
+                                    <span style="color:var(--kwt-faint);">-</span>
                                 @endif
                             </td>
                             <td>{{ $log->points_charged > 0 ? number_format($log->points_charged, 2) : '-' }}</td>
-                            <td style="white-space:nowrap;font-size:12px;color:#6B7280;">
+                            <td style="white-space:nowrap;font-size:12px;color:var(--kwt-muted);">
                                 {{ $log->created_at?->format('Y-m-d H:i') }}
                             </td>
                             <td>
