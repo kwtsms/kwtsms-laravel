@@ -28,8 +28,7 @@ abstract class TestCase extends OrchestraTestCase
      * Test number for live test=1 sends, from KWTSMS_TEST_NUMBER (965XXXXXXXX).
      * Skips the test when unset or not a Kuwait mobile; the value is never printed.
      *
-     * 2026-11-05 11:25 +03: live sends use this instead of a hard-coded sample mobile
-     * (sample numbers belong to real people), int-testnumber.
+     * Live sends use this instead of a hard-coded sample mobile.
      */
     protected function kwtsmsTestNumber(): string
     {

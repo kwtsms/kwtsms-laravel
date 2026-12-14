@@ -29,10 +29,10 @@ jobs:
       - name: Check PHP syntax
         run: find src/ database/ config/ routes/ -name "*.php" | xargs php -l -n
 
-  # 2026-11-07 02:20 +03: the package's own tests (orchestra/testbench, SQLite in memory). Live API tests skip without credentials,
-  # and the remaining tests never reach the API. Boss 01:59, q-track-tests.
-  # 2026-11-07 12:05 +03: one job per supported Laravel major (10 to 13), so the "Laravel 10 to 13" claim is tested; PHP is the
-  # lowest each major supports except 13 (8.4). Task laravel-ci-matrix.
+  # The package's own tests (orchestra/testbench, SQLite in memory). Live API tests skip without credentials,
+  # and the remaining tests never reach the API.
+  # One job per supported Laravel major (10 to 13), so the "Laravel 10 to 13" claim is tested; PHP is the
+  # lowest each major supports except 13 (8.4).
   tests:
     name: "Tests (Laravel ${{ matrix.laravel }}, PHP ${{ matrix.php }})"
     runs-on: ubuntu-latest
@@ -56,13 +56,13 @@ jobs:
           coverage: none
 
       - name: Install dependencies for Laravel ${{ matrix.laravel }}
-        # 2026-11-07 12:06 +03: test-only adjustments: laravel/boost (dev tool, unused by tests) does not install on Laravel 10, and
+        # Test-only adjustments: laravel/boost (dev tool, unused by tests) does not install on Laravel 10, and
         # composer blocks every Laravel 11 release behind security advisory PKSA-b41t-wbzk-9q51 (Laravel 11 is past
         # security support), so the advisory block is lifted here to test our code on it. Never in a customer setup.
         run: |
           composer remove --dev --no-interaction --no-update laravel/boost
           composer config audit.block-insecure false
-          # 2026-11-07 12:08 +03: Laravel 10's framework does not ship Guzzle (apps get it from the skeleton); tests need it.
+          # Laravel 10's framework does not ship Guzzle (apps get it from the skeleton); tests need it.
           if [ "${{ matrix.laravel }}" = "10" ]; then composer require --dev --no-interaction --no-update guzzlehttp/guzzle:^7.2; fi
           composer require --no-interaction --no-update "illuminate/support:^${{ matrix.laravel }}.0" "illuminate/notifications:^${{ matrix.laravel }}.0"
           composer require --dev --no-interaction --no-update "orchestra/testbench:^${{ matrix.testbench }}.0"

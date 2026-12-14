@@ -7,7 +7,7 @@
 
 <div class="kwt-card">
     <div class="kwt-card-title">API Credentials</div>
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
     <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:16px;">
         Credentials are read from your <code>.env</code> file. Set <code>KWTSMS_USERNAME</code> and <code>KWTSMS_PASSWORD</code> there.
     </p>

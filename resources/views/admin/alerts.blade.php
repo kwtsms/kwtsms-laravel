@@ -10,7 +10,7 @@
 
     <div class="kwt-card">
         <div class="kwt-card-title">Alert Notifications</div>
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
         <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:16px;">
             These alerts are sent to the admin phone number configured in Settings.
             @if(!empty($adminPhone))

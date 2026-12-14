@@ -6,10 +6,9 @@ use KwtSMS\Laravel\Services\PhoneNormalizer;
 use KwtSMS\Laravel\Tests\TestCase;
 
 /**
- * 2026-11-05 11:25 +03: mock numbers use 99912345678 (country code 999 is unassigned,
+ * Mock numbers use 99912345678 (country code 999 is unassigned,
  * nobody holds it; PhoneUtils applies only generic 7-15 digit rules to it) instead of a
- * sample Kuwait mobile that belongs to a real person; coverage fixtures add '999' as
- * test data only, int-testnumber.
+ * real Kuwait mobile; coverage fixtures add '999' as test data only.
  */
 class PhoneNormalizerTest extends TestCase
 {

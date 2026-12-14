@@ -44,7 +44,7 @@
                 <tbody>
                     @foreach($logs as $log)
                         <tr>
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
                             <td style="color:var(--kwt-faint);font-size:12px;">{{ $log->id }}</td>
                             <td>{{ $log->recipient }}</td>
                             <td>{{ $log->sender_id ?? '-' }}</td>

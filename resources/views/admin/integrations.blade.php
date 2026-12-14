@@ -74,7 +74,7 @@
 
     <div class="kwt-card">
         <div class="kwt-card-title">Custom Events</div>
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
         <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:12px;">
             Custom events can be triggered from your code using
             <code>app(SmsSender::class)->send($phone, $message, null, ['event_type' => 'your_event'])</code>.

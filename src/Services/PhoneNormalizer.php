@@ -28,8 +28,7 @@ class PhoneNormalizer
      *   normalize('00965XXXXXXXX')  -> '965XXXXXXXX'
      *   normalize('+965 XXXX XXXX') -> '965XXXXXXXX'
      *   normalize(Arabic-Indic digits of 965XXXXXXXX) -> '965XXXXXXXX'
-     *   (2026-11-05 11:24 +03: examples use the placeholder 965XXXXXXXX instead of a
-     *   sample mobile number, sample numbers belong to real people, int-testnumber)
+     *   (Examples use the placeholder 965XXXXXXXX, not a real mobile number.)
      *   normalize('9660559123456')  -> '966559123456'  (trunk 0 stripped)
      */
     public function normalize(string $phone): string

@@ -62,7 +62,7 @@
     @if($log->error_code)
     <div class="kwt-detail-row">
         <span class="kwt-detail-key">Error Code</span>
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
         <span class="kwt-detail-value" style="color:var(--kwt-error);">{{ $log->error_code }}</span>
     </div>
     @endif

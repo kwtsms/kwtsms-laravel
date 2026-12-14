@@ -81,7 +81,7 @@ class ApiClientTest extends TestCase
             log_file: '',
         );
 
-        // 2026-11-05 11:25 +03: recipient from KWTSMS_TEST_NUMBER, not a sample mobile, int-testnumber
+        // Recipient from KWTSMS_TEST_NUMBER, not a sample mobile.
         $result = $client->send([$this->kwtsmsTestNumber()], 'Test message from ApiClientTest - test mode', config('kwtsms.sender', 'KWT-SMS'));
         $this->assertSame('OK', $result['result']);
         $this->assertArrayHasKey('msg-id', $result);

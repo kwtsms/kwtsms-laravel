@@ -20,7 +20,7 @@
 <div class="kwt-card">
     <div class="kwt-card-title">Sending SMS in Code</div>
 
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
     <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:12px;">Using the notification channel:</p>
     <pre class="kwt-code">// In your Notification class:
 public function via($notifiable): array
@@ -39,7 +39,7 @@ public function toKwtSms($notifiable): KwtSmsMessage
     <pre class="kwt-code">use KwtSMS\Laravel\Services\SmsSender;
 
 $sender = app(SmsSender::class);
-$sender->send('96500000000', 'Hello from kwtSMS!');</pre>
+$sender->send('965XXXXXXXX', 'Hello from kwtSMS!');</pre>
 </div>
 
 <div class="kwt-card">
@@ -50,7 +50,7 @@ $sender->send('96500000000', 'Hello from kwtSMS!');</pre>
     <pre class="kwt-code">// Template body: "Dear @{{name}}, your order @{{order_id}} is confirmed."
 // Rendered with data: ['name' => 'Ahmed', 'order_id' => '#1234']
 
-$sender->send('96500000000', 'Dear Ahmed, your order #1234 is confirmed.');</pre>
+$sender->send('965XXXXXXXX', 'Dear Ahmed, your order #1234 is confirmed.');</pre>
 </div>
 
 <div class="kwt-card">

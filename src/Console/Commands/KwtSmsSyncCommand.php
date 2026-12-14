@@ -37,8 +37,8 @@ class KwtSmsSyncCommand extends Command
             return self::FAILURE;
         }
 
-        // 2026-11-05 14:55 +03: positional arguments so the 6th (app_name, User-Agent token) is ignored
-        // by kwtsms-php versions without it; a named app_name would throw there, #939.
+        // Positional arguments so the 6th (app_name, User-Agent token) is ignored
+        // by kwtsms-php versions without it; a named app_name would throw there.
         $client = new KwtSMS(
             config('kwtsms.username', ''),       // username
             config('kwtsms.password', ''),       // password
