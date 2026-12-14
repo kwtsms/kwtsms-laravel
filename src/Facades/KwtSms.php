@@ -13,8 +13,7 @@ use KwtSMS\Laravel\Services\SmsSender;
  * Usage:
  *   KwtSms::send('965XXXXXXXX', 'Your message here');
  *   KwtSms::send(['965XXXXXXXX', '965XXXXXXXX'], 'Bulk message');
- *   (2026-11-05 11:24 +03: examples use the placeholder 965XXXXXXXX instead of sample
- *   mobile numbers, sample numbers belong to real people, int-testnumber)
+ *   (Examples use the placeholder 965XXXXXXXX, not a real mobile number.)
  *
  * @see SmsSender
  *

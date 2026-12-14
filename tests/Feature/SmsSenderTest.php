@@ -8,9 +8,9 @@ use KwtSMS\Laravel\Services\SmsSender;
 use KwtSMS\Laravel\Tests\TestCase;
 
 /**
- * 2026-11-05 11:25 +03: live test=1 sends go to KWTSMS_TEST_NUMBER via kwtsmsTestNumber();
+ * Live test=1 sends go to KWTSMS_TEST_NUMBER via kwtsmsTestNumber();
  * guard tests that never reach the API use 99912345678 (country code 999 is unassigned)
- * instead of a sample Kuwait mobile that belongs to a real person, int-testnumber.
+ * instead of a real Kuwait mobile.
  */
 class SmsSenderTest extends TestCase
 {
@@ -60,13 +60,13 @@ class SmsSenderTest extends TestCase
 
     public function test_send_blocked_when_zero_balance(): void
     {
-        // 2026-11-07 02:19 +03: placeholder credentials so the send reaches the balance check; a cached balance of 0 stops it
-        // before any API call. Without them the test failed with not_configured. Task q-track-tests.
+        // Placeholder credentials so the send reaches the balance check; a cached balance of 0 stops it
+        // before any API call. Without them the test fails with not_configured.
         config(['kwtsms.username' => 'laravel_username', 'kwtsms.password' => 'laravel_password']);
         // Set balance to 0 in the settings cache
         KwtSmsSetting::set('balance_available', 0);
-        // 2026-11-07 02:20 +03: mark the balance as just synced, or getCachedOrSync() calls the API with the placeholder login
-        // (a failed login on every CI run). Task q-track-tests.
+        // Mark the balance as just synced, or getCachedOrSync() calls the API with the placeholder login
+        // (a failed login on every CI run).
         KwtSmsSetting::set('balance_synced_at', now()->toIso8601String());
 
         $sender = app(SmsSender::class);
@@ -82,8 +82,8 @@ class SmsSenderTest extends TestCase
 
     public function test_send_skips_uncovered_country(): void
     {
-        // 2026-11-07 02:19 +03: placeholder credentials so the send reaches the coverage filter, which stops it before any API
-        // call. The reason for a number outside coverage is no_coverage (SmsSender), not no_valid_recipients. Task q-track-tests.
+        // Placeholder credentials so the send reaches the coverage filter, which stops it before any API
+        // call. The reason for a number outside coverage is no_coverage (SmsSender), not no_valid_recipients.
         config(['kwtsms.username' => 'laravel_username', 'kwtsms.password' => 'laravel_password']);
         // Set coverage to only Kuwait (965), then try to send to UAE (971)
         KwtSmsSetting::set('coverage', ['965']);
@@ -115,7 +115,7 @@ class SmsSenderTest extends TestCase
         $this->assertTrue($result['success']);
     }
 
-    // 2026-12-03 17:47 +03: sendForEvent() guards, #1964. None of these reach the API.
+    // sendForEvent() guards. None of these reach the API.
     public function test_send_for_event_without_template_fails(): void
     {
         $result = app(SmsSender::class)->sendForEvent('order_placed', '99912345678', ['order_id' => '1']);

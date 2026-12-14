@@ -2,8 +2,6 @@
 
 /*
  * FILE:      tests/Unit/UserAgentTest.php
- * CREATED:   2026-11-05 14:55 +03
- * TASK:      #939
  * AUTHOR:    M Alhassoun
  * WHAT:      Checks the kwtsms-laravel/<version> token and that requests carry it.
  * WHY:       kwtSMS counts accounts per integration from the User-Agent.

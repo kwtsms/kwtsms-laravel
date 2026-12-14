@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark"><!-- 2026-12-06 07:49 +03: follow device light or dark mode, #2225 -->
+    <meta name="color-scheme" content="light dark"><!-- Follow device light or dark mode. -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>kwtSMS Admin @hasSection('title') - @yield('title') @endif</title>
     <style>
-        /* 2026-12-06 07:49 +03: colour tokens + dark mode via prefers-color-scheme, no hard-coded colours below, #2225 */
+        /* Colour tokens + dark mode via prefers-color-scheme, no hard-coded colours below. */
         :root {
             color-scheme: light dark;
             --kwt-orange: #FFA200; /* brand, same in both modes */
@@ -26,7 +26,7 @@
             /* saturated fills carrying white text: same in both modes */
             --kwt-success-fill: #10B981;
             --kwt-error-fill: #EF4444;
-            --kwt-on-accent: #fff; /* 2026-12-06 07:51 +03: text on orange/blue fills, white in light, dark in dark mode for contrast, #2225 */
+            --kwt-on-accent: #fff; /* Text on orange/blue fills: white in light, dark in dark mode for contrast. */
             --kwt-orange-hover: #E69100;
             --kwt-blue-hover: #5BB8E0;
             --kwt-green-bg: #D1FAE5;
@@ -416,7 +416,7 @@
             text-decoration: none;
         }
 
-        /* 2026-12-06 07:49 +03: text on orange/blue fills uses --kwt-on-accent, #2225 */
+        /* Text on orange/blue fills uses --kwt-on-accent. */
         .kwt-btn-primary {
             background: var(--kwt-orange);
             color: var(--kwt-on-accent);
@@ -903,7 +903,7 @@
                 btn.disabled = false;
                 if (data.success) {
                     btn.textContent = 'Connected';
-                    btn.style.background = 'var(--kwt-success-fill)'; // 2026-12-06 07:49 +03: token, #2225
+                    btn.style.background = 'var(--kwt-success-fill)';
                     var info = document.getElementById('connect-result');
                     if (info) {
                         info.textContent = 'Balance: ' + (data.balance !== undefined ? data.balance + ' credits' : 'N/A');
@@ -911,20 +911,19 @@
                     }
                 } else {
                     btn.textContent = 'Failed';
-                    btn.style.background = 'var(--kwt-error-fill)'; // 2026-12-06 07:49 +03: token, #2225
+                    btn.style.background = 'var(--kwt-error-fill)';
                     var info2 = document.getElementById('connect-result');
                     if (info2) {
                         info2.textContent = data.message || 'Connection failed';
                         info2.style.display = 'inline';
-                        info2.style.color = 'var(--kwt-error)'; // 2026-12-06 07:49 +03: token, #2225
+                        info2.style.color = 'var(--kwt-error)';
                     }
                 }
             })
             .catch(function() {
                 btn.disabled = false;
                 btn.textContent = 'Error';
-                btn.style.background = 'var(--kwt-error-fill)'; // 2026-12-06 07:49 +03: token, #2225
-            });
+                btn.style.background = 'var(--kwt-error-fill)';            });
         }
     </script>
 

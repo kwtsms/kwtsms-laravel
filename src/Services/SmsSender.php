@@ -48,8 +48,8 @@ class SmsSender
         private readonly PhoneNormalizer $normalizer,
         private readonly BalanceService $balanceService,
     ) {
-        // 2026-11-05 14:55 +03: positional arguments so the 6th (app_name, User-Agent token) is ignored
-        // by kwtsms-php versions without it; a named app_name would throw there, #939.
+        // Positional arguments so the 6th (app_name, User-Agent token) is ignored
+        // by kwtsms-php versions without it; a named app_name would throw there.
         $this->client = new KwtSMS(
             config('kwtsms.username', ''),       // username
             config('kwtsms.password', ''),       // password
@@ -63,7 +63,6 @@ class SmsSender
     /**
      * Send the active template of an event, rendered with $data.
      *
-     * 2026-12-03 17:47 +03: added, #1964. The README documented sendForEvent() but the method did not exist.
      * Template lookup: $locale (default app locale), then 'en'. The Integrations page toggle for the event is
      * honoured once that page has been saved; before that, every event is on.
      *

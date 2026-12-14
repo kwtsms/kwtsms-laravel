@@ -49,7 +49,7 @@
                                     <span class="kwt-badge kwt-badge-red">Inactive</span>
                                 @endif
                             </td>
-{{-- 2026-12-06 07:49 +03: inline colours now use theme tokens (light/dark), #2225 --}}
+{{-- Inline colours use theme tokens (light and dark). --}}
                             <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--kwt-muted);">
                                 {{ $template->body }}
                             </td>

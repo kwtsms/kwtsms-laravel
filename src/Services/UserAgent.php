@@ -2,8 +2,6 @@
 
 /*
  * FILE:      src/Services/UserAgent.php
- * CREATED:   2026-11-05 14:55 +03
- * TASK:      #939
  * AUTHOR:    M Alhassoun
  * WHAT:      Builds the product token "kwtsms-laravel/<installed package version>".
  * WHY:       Every request to kwtSMS names the integration and its version (no personal data) so
