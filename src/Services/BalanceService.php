@@ -24,6 +24,10 @@ class BalanceService
 
     private const SYNCED_AT_KEY = 'balance_synced_at';
 
+    private const SYNC_ATTEMPTED_AT_KEY = 'balance_sync_attempted_at';
+
+    private const SYNC_RETRY_MINUTES = 15;
+
     /**
      * Get the cached balance from the database.
      *
@@ -68,14 +72,16 @@ class BalanceService
      *
      * "Stale" means: never synced, or last sync was more than 24 hours ago.
      * If sync fails (network error, API down), logs a warning and returns
-     * the cached value anyway (may be null).
+     * the cached value anyway (may be null). After a try, the next one waits
+     * SYNC_RETRY_MINUTES, so a failing sync does not call the balance API on every send.
      */
     public function getCachedOrSync(): ?float
     {
         $syncedAt = $this->getSyncedAt();
         $isStale = $syncedAt === null || $syncedAt->diffInHours(now()) >= 24;
 
-        if ($isStale) {
+        if ($isStale && ! $this->syncTriedRecently()) {
+            KwtSmsSetting::set(self::SYNC_ATTEMPTED_AT_KEY, now()->toIso8601String());
             $result = $this->syncFromApi();
 
             if (isset($result['error'])) {
@@ -86,6 +92,20 @@ class BalanceService
         }
 
         return $this->getCached();
+    }
+
+    /**
+     * Whether getCachedOrSync() tried a sync in the last SYNC_RETRY_MINUTES minutes.
+     */
+    private function syncTriedRecently(): bool
+    {
+        $value = KwtSmsSetting::get(self::SYNC_ATTEMPTED_AT_KEY);
+
+        if ($value === null) {
+            return false;
+        }
+
+        return Carbon::parse($value)->between(now()->subMinutes(self::SYNC_RETRY_MINUTES), now());
     }
 
     /**
