@@ -923,7 +923,8 @@
             .catch(function() {
                 btn.disabled = false;
                 btn.textContent = 'Error';
-                btn.style.background = 'var(--kwt-error-fill)';            });
+                btn.style.background = 'var(--kwt-error-fill)';
+            });
         }
     </script>
 
