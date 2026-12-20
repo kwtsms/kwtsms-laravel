@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
 ### Changed
 
 - Admin panel follows the light or dark mode of the device. Colours are now theme tokens, the light look is unchanged.
