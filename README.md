@@ -258,6 +258,10 @@ When `KWTSMS_TEST_MODE=true`:
 
 Always use test mode during development. Set `KWTSMS_TEST_MODE=false` only in production.
 
+## FAQ
+
+**Can I send SMS to numbers outside Kuwait?** Yes, to about 200 countries. On new kwtSMS accounts international sending is off: ask kwtSMS support to open the countries you need. International sending has a daily limit; over it, the API returns ERR035. The countries and prices are on https://www.kwtsms.com/coverage/. Enable rate limits before turning on international coverage to prevent balance drain from automated abuse.
+
 ## Help and Support
 
 - **[kwtSMS FAQ](https://www.kwtsms.com/faq/)**: Answers to common questions about credits, sender IDs, OTP, and delivery
