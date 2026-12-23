@@ -106,19 +106,9 @@ $sender->send('965XXXXXXXX', 'Dear Ahmed, your order #1234 is confirmed.');</pre
                     <td>Admin panel URL prefix</td>
                 </tr>
                 <tr>
-                    <td><code>KWTSMS_OTP_EXPIRY</code></td>
-                    <td>5</td>
-                    <td>OTP expiry in minutes</td>
-                </tr>
-                <tr>
-                    <td><code>KWTSMS_OTP_COOLDOWN</code></td>
-                    <td>3</td>
-                    <td>OTP resend cooldown in minutes</td>
-                </tr>
-                <tr>
                     <td><code>KWTSMS_LOG_RETENTION</code></td>
                     <td>90</td>
-                    <td>Log retention period in days</td>
+                    <td>Days to keep SMS logs, deleted daily by the scheduler. 0 keeps them</td>
                 </tr>
                 <tr>
                     <td><code>KWTSMS_DEBUG</code></td>

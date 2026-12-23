@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- SMS logs older than `KWTSMS_LOG_RETENTION` days (default 90) are now deleted every day by the scheduler. Set it to `0` before you upgrade to keep all logs.
+- Removed the OTP settings from the config file and the admin panel. They had no effect: your app sets the code expiry and limits.
+
 ## [1.2.0] - 2026-12-20
 
 ### Changed

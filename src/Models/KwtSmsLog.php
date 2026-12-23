@@ -2,6 +2,8 @@
 
 namespace KwtSMS\Laravel\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -27,6 +29,8 @@ use Illuminate\Support\Carbon;
  */
 class KwtSmsLog extends Model
 {
+    use MassPrunable;
+
     protected $table = 'kwtsms_logs';
 
     protected $fillable = [
@@ -48,6 +52,16 @@ class KwtSmsLog extends Model
         'error_message',
         'sent_at',
     ];
+
+    /** Logs older than the retention setting. 0 or less keeps everything. */
+    public function prunable(): Builder
+    {
+        $days = (int) config('kwtsms.log_retention_days', 90);
+
+        return $days > 0
+            ? static::query()->where('created_at', '<', now()->subDays($days))
+            : static::query()->whereRaw('1 = 0');
+    }
 
     public function casts(): array
     {
