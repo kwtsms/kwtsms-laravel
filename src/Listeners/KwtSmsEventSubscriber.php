@@ -5,22 +5,20 @@ namespace KwtSMS\Laravel\Listeners;
 use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Events\Dispatcher;
-use Illuminate\Support\Facades\Log;
-use KwtSMS\Laravel\Models\KwtSmsSetting;
-use KwtSMS\Laravel\Models\KwtSmsTemplate;
-use KwtSMS\Laravel\Services\SmsSender;
+use KwtSMS\Laravel\Events\BalanceLow;
+use KwtSMS\Laravel\Events\RateLimitReached;
+use KwtSMS\Laravel\Events\SmsFailed;
+use KwtSMS\Laravel\Events\SmsSent;
+use KwtSMS\Laravel\Services\AdminAlerts;
 
 /**
- * Subscribes to Laravel authentication events and sends admin alert SMS notifications.
+ * Turns package and Laravel authentication events into admin alert SMS.
  *
- * Registered events: Registered, PasswordReset
- *
- * Each handler checks the 'admin_alerts' setting before sending.
- * Templates are resolved from the kwtsms_templates table by event_type and locale.
+ * AdminAlerts checks the 'admin_alerts' setting and the cooldown before it sends.
  */
 class KwtSmsEventSubscriber
 {
-    public function __construct(private readonly SmsSender $sender) {}
+    public function __construct(private readonly AdminAlerts $alerts) {}
 
     /**
      * @return array<class-string, string>
@@ -30,68 +28,41 @@ class KwtSmsEventSubscriber
         return [
             Registered::class => 'handleUserRegistered',
             PasswordReset::class => 'handlePasswordReset',
+            BalanceLow::class => 'handleBalanceLow',
+            SmsFailed::class => 'handleSmsFailed',
+            SmsSent::class => 'handleSmsSent',
+            RateLimitReached::class => 'handleRateLimitReached',
         ];
     }
 
     public function handleUserRegistered(Registered $event): void
     {
-        $this->sendAlertIfEnabled('user_registered', 'New user registered.');
+        $this->alerts->raise('user_registered', 'user_registered', [], 'kwtsms::admin.alert_user_registered', 0);
     }
 
     public function handlePasswordReset(PasswordReset $event): void
     {
-        $this->sendAlertIfEnabled('password_reset', 'A password has been reset.');
+        // The customer code template also uses the event password_reset: the alert never sends that text.
+        $this->alerts->raise('password_reset', 'password_reset_alert', [], 'kwtsms::admin.alert_password_reset', 0);
     }
 
-    private function sendAlertIfEnabled(string $eventType, string $fallbackMessage): void
+    public function handleBalanceLow(BalanceLow $event): void
     {
-        $alerts = KwtSmsSetting::get('admin_alerts', []);
-
-        if (empty($alerts[$eventType])) {
-            return;
-        }
-
-        $phone = (string) KwtSmsSetting::get('admin_phone', '');
-
-        if ($phone === '') {
-            return;
-        }
-
-        $message = $this->resolveMessage($eventType, $fallbackMessage);
-
-        try {
-            $this->sender->send($phone, $message, null, [
-                'event_type' => $eventType,
-                'recipient_type' => 'admin',
-            ]);
-        } catch (\Throwable $e) {
-            Log::error('KwtSMS: event subscriber failed to send', [
-                'event_type' => $eventType,
-                'error' => $e->getMessage(),
-            ]);
-        }
+        $this->alerts->lowBalance($event->currentBalance);
     }
 
-    private function resolveMessage(string $eventType, string $fallback): string
+    public function handleSmsFailed(SmsFailed $event): void
     {
-        $locale = app()->getLocale();
+        $this->alerts->sendFailed($event->errorCode);
+    }
 
-        $template = KwtSmsTemplate::query()
-            ->forEvent($eventType, $locale)
-            ->active()
-            ->first();
+    public function handleSmsSent(SmsSent $event): void
+    {
+        $this->alerts->gatewayBack();
+    }
 
-        if ($template === null && $locale !== 'en') {
-            $template = KwtSmsTemplate::query()
-                ->forEvent($eventType, 'en')
-                ->active()
-                ->first();
-        }
-
-        if ($template === null) {
-            return $fallback;
-        }
-
-        return $template->render([]);
+    public function handleRateLimitReached(RateLimitReached $event): void
+    {
+        $this->alerts->rateLimited();
     }
 }

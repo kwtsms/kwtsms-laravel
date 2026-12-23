@@ -37,7 +37,7 @@ All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integr
 - Daily scheduled sync command for balance, sender IDs, and coverage
 - Test mode support (`KWTSMS_TEST_MODE=true`: queued without delivery, credits recoverable)
 - Global on/off kill switch (`KWTSMS_ENABLED=false`)
-- Admin alert notifications (low balance, send failure, daily summary, API errors, OTP flood)
+- Admin alert SMS (low balance, send failure, daily summary, API errors, OTP flood, new user, password reset)
 
 ## Requirements
 
@@ -234,6 +234,8 @@ php artisan kwtsms:sync --force
 ```
 
 The sync command runs automatically every day at 03:00 (Asia/Kuwait) via the scheduler.
+
+The daily summary alert (`php artisan kwtsms:summary`) runs at 09:00 via the scheduler, when you turn it on in Admin Alerts.
 
 SMS logs older than 90 days are deleted every day by the scheduler. Set `KWTSMS_LOG_RETENTION` to change the number of days, or to `0` to keep all logs.
 

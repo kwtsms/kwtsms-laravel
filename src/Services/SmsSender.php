@@ -6,6 +6,8 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use KwtSMS\KwtSMS;
+use KwtSMS\Laravel\Events\BalanceLow;
+use KwtSMS\Laravel\Events\RateLimitReached;
 use KwtSMS\Laravel\Events\SmsFailed;
 use KwtSMS\Laravel\Events\SmsSent;
 use KwtSMS\Laravel\Models\KwtSmsLog;
@@ -32,6 +34,13 @@ class SmsSender
     private KwtSMS $client;
 
     private const MAX_SMS_PAGES = 7;
+
+    /** Events with a toggle on the Integrations page. */
+    public const TOGGLE_EVENTS = [
+        'order_placed', 'order_confirmed', 'order_shipped', 'order_delivered', 'order_cancelled', 'order_status_changed',
+        'otp', 'password_reset', 'login_alert', 'account_created',
+        'custom_notification', 'appointment_reminder', 'payment_received',
+    ];
 
     /**
      * GSM-7 basic character set (single byte per char).
@@ -72,8 +81,9 @@ class SmsSender
      */
     public function sendForEvent(string $eventType, string|array $recipients, array $data = [], ?string $locale = null): array
     {
-        $toggles = KwtSmsSetting::get('integrations', []);
-        if (is_array($toggles) && $toggles !== [] && empty($toggles[$eventType])) {
+        // Only events shown on the page can be off: your own event names have no toggle there.
+        $toggles = KwtSmsSetting::get('integrations');
+        if (is_array($toggles) && in_array($eventType, self::TOGGLE_EVENTS, true) && empty($toggles[$eventType])) {
             return $this->fail('event_disabled', "Event '{$eventType}' is turned off on the Integrations page.");
         }
 
@@ -119,7 +129,8 @@ class SmsSender
 
         // 2. Rate limiting (single recipient only, before any I/O)
         $recipientArray = (array) $recipients;
-        $rateLimited = $this->checkRateLimits($recipientArray);
+        // Admin alerts have their own cooldown, and one of them reports that a limit was reached.
+        $rateLimited = $recipientType === 'admin' ? null : $this->checkRateLimits($recipientArray);
         if ($rateLimited !== null) {
             return $rateLimited;
         }
@@ -214,7 +225,14 @@ class SmsSender
 
         // 8. Update balance cache from API response
         if (isset($response['balance-after'])) {
-            $this->balanceService->updateCache((float) $response['balance-after']);
+            $after = (float) $response['balance-after'];
+            $this->balanceService->updateCache($after);
+
+            // Only when this send crossed the threshold, not on every send below it.
+            $threshold = (float) KwtSmsSetting::get('low_balance_threshold', 50);
+            if ($balance !== null && $balance >= $threshold && $after < $threshold) {
+                BalanceLow::dispatch($after, $threshold);
+            }
         }
 
         // 9. Parse send timestamp
@@ -378,6 +396,7 @@ class SmsSender
 
             if (RateLimiter::tooManyAttempts($ipKey, $ipLimit)) {
                 Log::warning('KwtSMS: send blocked, IP rate limit exceeded', ['ip' => $ip]);
+                RateLimitReached::dispatch('ip');
 
                 return $this->fail('rate_limited', 'Rate limited: too many SMS from this IP');
             }
@@ -394,6 +413,7 @@ class SmsSender
             Log::warning('KwtSMS: send blocked, per-phone rate limit exceeded', [
                 'phone_suffix' => substr($phone, -4),
             ]);
+            RateLimitReached::dispatch('phone');
 
             return $this->fail('rate_limited', 'Rate limited: too many SMS to this number');
         }
