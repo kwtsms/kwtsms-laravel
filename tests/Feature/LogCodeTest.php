@@ -2,6 +2,7 @@
 
 namespace KwtSMS\Laravel\Tests\Feature;
 
+use Illuminate\Support\Facades\DB;
 use KwtSMS\KwtSMS;
 use KwtSMS\Laravel\Models\KwtSmsLog;
 use KwtSMS\Laravel\Models\KwtSmsSetting;
@@ -51,6 +52,23 @@ class LogCodeTest extends TestCase
                 $this->assertSame('9655000000'.($this->n - 1), $log->recipient);
             }
         }
+    }
+
+    public function test_old_rows_are_hidden_by_the_migration(): void
+    {
+        [, $code] = $this->sendAs('otp', 'x');
+        [, $order] = $this->sendAs('order_placed', 'Order 482915 received.');
+        $request = json_encode(['mobile' => '96550000000', 'message' => 'Your code is 482915.']);
+        DB::table('kwtsms_logs')->where('id', $code->id)->update(['message' => 'Your code is 482915.', 'api_request' => $request]);
+
+        $migration = require __DIR__.'/../../database/migrations/2026_01_02_000004_hide_codes_in_kwtsms_logs.php';
+        $migration->up();
+        $migration->up();
+
+        $row = DB::table('kwtsms_logs')->find($code->id);
+        $this->assertSame('Your code is ***.', $row->message);
+        $this->assertSame(['mobile' => '96550000000', 'message' => 'Your code is ***.'], json_decode($row->api_request, true));
+        $this->assertStringContainsString('482915', $order->fresh()->message);
     }
 
     public function test_other_messages_are_logged_in_full(): void
