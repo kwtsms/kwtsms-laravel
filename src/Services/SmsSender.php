@@ -428,6 +428,14 @@ class SmsSender
         ?float $balanceAfter = null,
         ?Carbon $sentAt = null,
     ): void {
+        // A verification code works for minutes: the log and its CSV export must not show it.
+        if (in_array($eventType, ['otp', 'cod_otp', 'password_reset'], true)) {
+            $message = preg_replace('/\d{4,}/', '***', $message) ?? '***';
+            if (isset($apiRequest['message'])) {
+                $apiRequest['message'] = $message;
+            }
+        }
+
         try {
             KwtSmsLog::create([
                 'message_id' => $messageId,
