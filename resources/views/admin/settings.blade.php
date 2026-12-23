@@ -78,22 +78,6 @@
     </div>
 </div>
 
-<div class="kwt-card">
-    <div class="kwt-card-title">OTP Settings</div>
-    <div class="kwt-detail-row">
-        <span class="kwt-detail-key">OTP Expiry</span>
-        <span class="kwt-detail-value">{{ config('kwtsms.otp.expiry_minutes', 5) }} minutes</span>
-    </div>
-    <div class="kwt-detail-row">
-        <span class="kwt-detail-key">Resend Cooldown</span>
-        <span class="kwt-detail-value">{{ config('kwtsms.otp.resend_cooldown', 3) }} minutes</span>
-    </div>
-    <div class="kwt-detail-row">
-        <span class="kwt-detail-key">Max Attempts/Hour</span>
-        <span class="kwt-detail-value">{{ config('kwtsms.otp.max_attempts_hour', 3) }}</span>
-    </div>
-</div>
-
 <form method="POST" action="{{ route('kwtsms.settings.update') }}">
     @csrf
     <div class="kwt-card">

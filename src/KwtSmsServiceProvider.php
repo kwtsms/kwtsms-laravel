@@ -8,6 +8,7 @@ use Illuminate\Support\ServiceProvider;
 use KwtSMS\Laravel\Channels\KwtSmsChannel;
 use KwtSMS\Laravel\Console\Commands\KwtSmsSyncCommand;
 use KwtSMS\Laravel\Listeners\KwtSmsEventSubscriber;
+use KwtSMS\Laravel\Models\KwtSmsLog;
 use KwtSMS\Laravel\Services\BalanceService;
 use KwtSMS\Laravel\Services\PhoneNormalizer;
 use KwtSMS\Laravel\Services\SmsSender;
@@ -79,6 +80,7 @@ class KwtSmsServiceProvider extends ServiceProvider
 
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('kwtsms:sync')->dailyAt('03:00');
+            $schedule->command('model:prune', ['--model' => [KwtSmsLog::class]])->dailyAt('03:15');
         });
 
         $this->app['events']->subscribe(KwtSmsEventSubscriber::class);
