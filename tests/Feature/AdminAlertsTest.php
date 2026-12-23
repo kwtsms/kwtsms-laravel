@@ -2,6 +2,9 @@
 
 namespace KwtSMS\Laravel\Tests\Feature;
 
+use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use KwtSMS\Laravel\Events\BalanceLow;
@@ -34,6 +37,17 @@ class AdminAlertsTest extends TestCase
         });
         $this->app->instance(AdminAlerts::class, new AdminAlerts($sender));
         KwtSmsSetting::set('admin_phone', '96550000000');
+    }
+
+    public function test_many_registrations_send_one_alert(): void
+    {
+        KwtSmsSetting::set('admin_alerts', ['user_registered' => '1', 'password_reset' => '1']);
+        $user = new User;
+        for ($i = 0; $i < 5; $i++) {
+            event(new Registered($user));
+            event(new PasswordReset($user));
+        }
+        $this->assertCount(2, $this->sent);
     }
 
     /** @return array<string, array{string, object}> */

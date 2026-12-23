@@ -37,13 +37,13 @@ class KwtSmsEventSubscriber
 
     public function handleUserRegistered(Registered $event): void
     {
-        $this->alerts->raise('user_registered', 'user_registered', [], 'kwtsms::admin.alert_user_registered', 0);
+        $this->alerts->raise('user_registered', 'user_registered', [], 'kwtsms::admin.alert_user_registered');
     }
 
     public function handlePasswordReset(PasswordReset $event): void
     {
         // The customer code template also uses the event password_reset: the alert never sends that text.
-        $this->alerts->raise('password_reset', 'password_reset_alert', [], 'kwtsms::admin.alert_password_reset', 0);
+        $this->alerts->raise('password_reset', 'password_reset_alert', [], 'kwtsms::admin.alert_password_reset');
     }
 
     public function handleBalanceLow(BalanceLow $event): void

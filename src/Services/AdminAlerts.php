@@ -86,7 +86,7 @@ class AdminAlerts
         }
 
         $phone = (string) KwtSmsSetting::get('admin_phone', '');
-        if ($phone === '' || ($cooldown > 0 && ! Cache::add('kwtsms:alert:'.$type, 1, $cooldown))) {
+        if ($phone === '' || ! Cache::add('kwtsms:alert:'.$type, 1, $cooldown)) {
             return;
         }
 

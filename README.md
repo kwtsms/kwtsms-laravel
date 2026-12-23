@@ -237,6 +237,8 @@ The sync command runs automatically every day at 03:00 (Asia/Kuwait) via the sch
 
 The daily summary alert (`php artisan kwtsms:summary`) runs at 09:00 via the scheduler, when you turn it on in Admin Alerts.
 
+Each alert type is sent at most once per hour (low balance: every 20 hours). This limit is kept in the Laravel cache, so use a persistent cache store (`database`, `file`, `redis`), not `array`.
+
 SMS logs older than 90 days are deleted every day by the scheduler. Set `KWTSMS_LOG_RETENTION` to change the number of days, or to `0` to keep all logs.
 
 ## Phone Number Format
