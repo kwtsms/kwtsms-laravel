@@ -23,7 +23,7 @@ return [
     'not_connected' => 'غير متصل',
     'enabled' => 'مفعل',
     'disabled' => 'معطل',
-    'test_mode' => 'وضع الاختبار',
+    'test_mode' => 'الإرسال التجريبي',
     'balance' => 'الرصيد',
     'credits' => 'رصيد',
 
