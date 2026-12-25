@@ -63,16 +63,14 @@ class KwtSmsLog extends Model
             : static::query()->whereRaw('1 = 0');
     }
 
-    public function casts(): array
-    {
-        return [
-            'api_request' => 'array',
-            'api_response' => 'array',
-            'is_test' => 'boolean',
-            'pages' => 'integer',
-            'points_charged' => 'float',
-            'balance_after' => 'float',
-            'sent_at' => 'datetime',
-        ];
-    }
+    /** A property, not a method: Laravel 10 reads only the property. @var array<string, string> */
+    protected $casts = [
+        'api_request' => 'array',
+        'api_response' => 'array',
+        'is_test' => 'boolean',
+        'pages' => 'integer',
+        'points_charged' => 'float',
+        'balance_after' => 'float',
+        'sent_at' => 'datetime',
+    ];
 }
