@@ -25,7 +25,7 @@ class LogCodeTest extends TestCase
         {
             public string $sent = '';
 
-            public function send($mobile, string $message, ?string $sender = null): array
+            public function send($mobile, string $message, ?string $sender = null, ?string $clientRef = null): array
             {
                 $this->sent = $message;
 

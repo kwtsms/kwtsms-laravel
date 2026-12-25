@@ -5,12 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.3.0] - 2027-01-11
 
 ### Changed
 
 - SMS logs older than `KWTSMS_LOG_RETENTION` days (default 90) are now deleted every day by the scheduler. Set it to `0` before you upgrade to keep all logs.
 - Removed the OTP settings from the config file and the admin panel. They had no effect: your app sets the code expiry and limits.
+- The SMS log shows *** in place of login codes. The migration does the same for messages of earlier versions, and this cannot be undone.
 - Arabic: test mode, Sender ID and queue use the same words as the kwtSMS account.
 - The admin panel is now fully in Arabic when the app locale is Arabic, and works on phones.
 - Admin alerts: new user and password reset added. Alerts you turned on before are now sent, and each one costs credits: check the Admin Alerts page after you upgrade.
