@@ -24,7 +24,7 @@
     @if($logs->isEmpty())
         <div class="kwt-empty">
             <div class="kwt-empty-icon">&#128203;</div>
-            <div>No logs found.</div>
+            <div>{{ __('kwtsms::admin.no_logs_found') }}</div>
         </div>
     @else
         <div class="kwt-table-wrap">
@@ -32,12 +32,12 @@
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Recipient</th>
-                        <th>Sender</th>
-                        <th>Status</th>
-                        <th>Event</th>
-                        <th>Points</th>
-                        <th>Date</th>
+                        <th>{{ __('kwtsms::admin.recipient') }}</th>
+                        <th>{{ __('kwtsms::admin.sender') }}</th>
+                        <th>{{ __('kwtsms::admin.status') }}</th>
+                        <th>{{ __('kwtsms::admin.event') }}</th>
+                        <th>{{ __('kwtsms::admin.points') }}</th>
+                        <th>{{ __('kwtsms::admin.date') }}</th>
                         <th></th>
                     </tr>
                 </thead>
@@ -53,7 +53,7 @@
                                     {{ ucfirst($log->status) }}
                                 </span>
                                 @if($log->is_test)
-                                    <span class="kwt-status kwt-status-test" style="margin-left:3px;">Test</span>
+                                    <span class="kwt-status kwt-status-test" style="margin-left:3px;">{{ __('kwtsms::admin.test') }}</span>
                                 @endif
                             </td>
                             <td>
@@ -68,7 +68,7 @@
                                 {{ $log->created_at?->format('Y-m-d H:i') }}
                             </td>
                             <td>
-                                <a href="{{ route('kwtsms.logs.show', $log) }}" class="kwt-btn kwt-btn-sm kwt-btn-secondary">View</a>
+                                <a href="{{ route('kwtsms.logs.show', $log) }}" class="kwt-btn kwt-btn-sm kwt-btn-secondary">{{ __('kwtsms::admin.view') }}</a>
                             </td>
                         </tr>
                     @endforeach

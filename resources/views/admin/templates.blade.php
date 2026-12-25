@@ -14,9 +14,9 @@
     @if($templates->isEmpty())
         <div class="kwt-empty">
             <div class="kwt-empty-icon">&#128196;</div>
-            <div>No templates yet.</div>
+            <div>{{ __('kwtsms::admin.no_templates_yet') }}</div>
             <a href="{{ route('kwtsms.templates.create') }}" class="kwt-btn kwt-btn-primary" style="margin-top:12px;display:inline-flex;">
-                Create your first template
+                {{ __('kwtsms::admin.create_your_first_template') }}
             </a>
         </div>
     @else
@@ -24,12 +24,12 @@
             <table class="kwt-table">
                 <thead>
                     <tr>
-                        <th>Name</th>
-                        <th>Event Type</th>
-                        <th>Locale</th>
-                        <th>Status</th>
-                        <th>Preview</th>
-                        <th>Actions</th>
+                        <th>{{ __('kwtsms::admin.name') }}</th>
+                        <th>{{ __('kwtsms::admin.event_type') }}</th>
+                        <th>{{ __('kwtsms::admin.locale') }}</th>
+                        <th>{{ __('kwtsms::admin.status') }}</th>
+                        <th>{{ __('kwtsms::admin.preview') }}</th>
+                        <th>{{ __('kwtsms::admin.actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -44,9 +44,9 @@
                             </td>
                             <td>
                                 @if($template->is_active)
-                                    <span class="kwt-badge kwt-badge-green">Active</span>
+                                    <span class="kwt-badge kwt-badge-green">{{ __('kwtsms::admin.active') }}</span>
                                 @else
-                                    <span class="kwt-badge kwt-badge-red">Inactive</span>
+                                    <span class="kwt-badge kwt-badge-red">{{ __('kwtsms::admin.inactive') }}</span>
                                 @endif
                             </td>
 {{-- Inline colours use theme tokens (light and dark). --}}

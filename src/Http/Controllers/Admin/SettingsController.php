@@ -29,8 +29,9 @@ class SettingsController extends Controller
     {
         $validated = $request->validated();
 
-        if (! empty($validated['admin_phone'])) {
-            KwtSmsSetting::set('admin_phone', $validated['admin_phone']);
+        // The rate limit form on the same page has no phone field. An empty phone turns the alerts off.
+        if (array_key_exists('admin_phone', $validated)) {
+            KwtSmsSetting::set('admin_phone', (string) $validated['admin_phone']);
         }
         if (isset($validated['low_balance_threshold'])) {
             KwtSmsSetting::set('low_balance_threshold', (float) $validated['low_balance_threshold']);
@@ -56,7 +57,7 @@ class SettingsController extends Controller
         return response()->json([
             'success' => true,
             'balance' => $result['available'],
-            'message' => 'Connected successfully',
+            'message' => __('kwtsms::kwtsms.connected'),
         ]);
     }
 }
