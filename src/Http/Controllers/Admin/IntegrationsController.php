@@ -7,12 +7,14 @@ use Illuminate\Routing\Controller;
 use Illuminate\View\View;
 use KwtSMS\Laravel\Http\Requests\Admin\IntegrationsUpdateRequest;
 use KwtSMS\Laravel\Models\KwtSmsSetting;
+use KwtSMS\Laravel\Services\SmsSender;
 
 class IntegrationsController extends Controller
 {
     public function index(): View
     {
-        $integrations = KwtSmsSetting::get('integrations', []);
+        // Never saved: every event is on.
+        $integrations = KwtSmsSetting::get('integrations') ?? array_fill_keys(SmsSender::TOGGLE_EVENTS, true);
 
         return view('kwtsms::admin.integrations', compact('integrations'));
     }

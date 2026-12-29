@@ -9,16 +9,16 @@
     @csrf
 
     <div class="kwt-card">
-        <div class="kwt-card-title">E-commerce Events</div>
+        <div class="kwt-card-title">{{ __('kwtsms::admin.ecommerce_events') }}</div>
 
         @php
             $ecommerceEvents = [
-                'order_placed' => ['label' => 'Order Placed', 'desc' => 'Send SMS when a new order is placed.'],
-                'order_confirmed' => ['label' => 'Order Confirmed', 'desc' => 'Send SMS when an order is confirmed.'],
-                'order_shipped' => ['label' => 'Order Shipped', 'desc' => 'Send SMS when an order is shipped.'],
-                'order_delivered' => ['label' => 'Order Delivered', 'desc' => 'Send SMS when an order is delivered.'],
-                'order_cancelled' => ['label' => 'Order Cancelled', 'desc' => 'Send SMS when an order is cancelled.'],
-                'order_status_changed' => ['label' => 'Order Status Changed', 'desc' => 'Send SMS on any order status change.'],
+                'order_placed' => ['label' => __('kwtsms::admin.order_placed'), 'desc' => __('kwtsms::admin.send_sms_when_a_new_order_is')],
+                'order_confirmed' => ['label' => __('kwtsms::admin.order_confirmed'), 'desc' => __('kwtsms::admin.send_sms_when_an_order_is_confirmed')],
+                'order_shipped' => ['label' => __('kwtsms::admin.order_shipped'), 'desc' => __('kwtsms::admin.send_sms_when_an_order_is_shipped')],
+                'order_delivered' => ['label' => __('kwtsms::admin.order_delivered'), 'desc' => __('kwtsms::admin.send_sms_when_an_order_is_delivered')],
+                'order_cancelled' => ['label' => __('kwtsms::admin.order_cancelled'), 'desc' => __('kwtsms::admin.send_sms_when_an_order_is_cancelled')],
+                'order_status_changed' => ['label' => __('kwtsms::admin.order_status_changed'), 'desc' => __('kwtsms::admin.send_sms_on_any_order_status_change')],
             ];
         @endphp
 
@@ -42,14 +42,14 @@
     </div>
 
     <div class="kwt-card">
-        <div class="kwt-card-title">Authentication Events</div>
+        <div class="kwt-card-title">{{ __('kwtsms::admin.authentication_events') }}</div>
 
         @php
             $authEvents = [
-                'otp' => ['label' => 'OTP / Verification Code', 'desc' => 'Send OTP codes via SMS.'],
-                'password_reset' => ['label' => 'Password Reset', 'desc' => 'Send SMS when a password reset is requested.'],
-                'login_alert' => ['label' => 'Login Alert', 'desc' => 'Notify users of new logins.'],
-                'account_created' => ['label' => 'Account Created', 'desc' => 'Send welcome SMS on registration.'],
+                'otp' => ['label' => __('kwtsms::admin.otp_verification_code'), 'desc' => __('kwtsms::admin.send_otp_codes_via_sms')],
+                'password_reset' => ['label' => __('kwtsms::admin.password_reset'), 'desc' => __('kwtsms::admin.send_sms_when_a_password_reset_is')],
+                'login_alert' => ['label' => __('kwtsms::admin.login_alert'), 'desc' => __('kwtsms::admin.notify_users_of_new_logins')],
+                'account_created' => ['label' => __('kwtsms::admin.account_created'), 'desc' => __('kwtsms::admin.send_welcome_sms_on_registration')],
             ];
         @endphp
 
@@ -73,17 +73,17 @@
     </div>
 
     <div class="kwt-card">
-        <div class="kwt-card-title">Custom Events</div>
+        <div class="kwt-card-title">{{ __('kwtsms::admin.custom_events') }}</div>
 {{-- Inline colours use theme tokens (light and dark). --}}
         <p style="font-size:13px;color:var(--kwt-muted);margin-bottom:12px;">
-            Custom events can be triggered from your code using
-            <code>app(SmsSender::class)->send($phone, $message, null, ['event_type' => 'your_event'])</code>.
+            {{ __('kwtsms::admin.send_these_events_from_your_code') }}
+            <code dir="ltr">app(SmsSender::class)->sendForEvent('payment_received', $phone, $data)</code>
         </p>
         @php
             $customEvents = [
-                'custom_notification' => ['label' => 'Custom Notification', 'desc' => 'Generic notification event.'],
-                'appointment_reminder' => ['label' => 'Appointment Reminder', 'desc' => 'Appointment/booking reminder.'],
-                'payment_received' => ['label' => 'Payment Received', 'desc' => 'Notify on payment receipt.'],
+                'custom_notification' => ['label' => __('kwtsms::admin.custom_notification'), 'desc' => __('kwtsms::admin.generic_notification_event')],
+                'appointment_reminder' => ['label' => __('kwtsms::admin.appointment_reminder'), 'desc' => __('kwtsms::admin.appointmentbooking_reminder')],
+                'payment_received' => ['label' => __('kwtsms::admin.payment_received'), 'desc' => __('kwtsms::admin.notify_on_payment_receipt')],
             ];
         @endphp
 

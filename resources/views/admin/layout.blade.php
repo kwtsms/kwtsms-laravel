@@ -149,6 +149,7 @@
             border-radius: 12px;
             font-size: 12px;
             font-weight: 600;
+            white-space: nowrap;
         }
 
         .kwt-badge-green {
@@ -293,8 +294,36 @@
                 grid-template-columns: 1fr;
             }
 
+            .kwt-wrapper {
+                flex-direction: column;
+            }
+
+            .kwt-main {
+                min-width: 0;
+            }
+
+            .kwt-topbar {
+                height: auto;
+                min-height: 56px;
+                flex-wrap: wrap;
+                position: static;
+            }
+
             .kwt-sidebar {
-                display: none;
+                width: 100%;
+                height: auto;
+                padding: 0;
+                position: static;
+                border-right: 0;
+                overflow-x: auto;
+            }
+
+            .kwt-nav {
+                display: flex;
+            }
+
+            .kwt-nav-item a {
+                white-space: nowrap;
             }
         }
 
@@ -753,17 +782,17 @@
         <span class="kwt-logo">kwt<span>SMS</span></span>
         <div class="kwt-topbar-badges">
             @if(config('kwtsms.enabled', true))
-                <span class="kwt-badge kwt-badge-green">Enabled</span>
+                <span class="kwt-badge kwt-badge-green">{{ __('kwtsms::admin.enabled') }}</span>
             @else
-                <span class="kwt-badge kwt-badge-red">Disabled</span>
+                <span class="kwt-badge kwt-badge-red">{{ __('kwtsms::admin.disabled') }}</span>
             @endif
             @if(config('kwtsms.test_mode', false))
-                <span class="kwt-badge kwt-badge-yellow">Test Mode</span>
+                <span class="kwt-badge kwt-badge-yellow">{{ __('kwtsms::admin.test_mode') }}</span>
             @endif
             @if(!empty(config('kwtsms.username')) && !empty(config('kwtsms.password')))
-                <span class="kwt-badge kwt-badge-green">Configured</span>
+                <span class="kwt-badge kwt-badge-green">{{ __('kwtsms::admin.configured') }}</span>
             @else
-                <span class="kwt-badge kwt-badge-red">Not Configured</span>
+                <span class="kwt-badge kwt-badge-red">{{ __('kwtsms::admin.not_configured') }}</span>
             @endif
         </div>
     </div>
@@ -842,12 +871,18 @@
             @yield('content')
 
             <div class="kwt-footer">
-                kwtSMS Laravel Package &middot; <a href="{{ route('kwtsms.help') }}">Help</a>
+                kwtSMS Laravel Package &middot; <a href="{{ route('kwtsms.help') }}">{{ __('kwtsms::admin.help') }}</a>
             </div>
         </main>
     </div>
 
     <script>
+        // On a phone the menu is one scrolling row: show the current page in it.
+        (function () {
+            var item = document.querySelector('.kwt-nav-item a.active');
+            if (item && window.innerWidth <= 768) item.scrollIntoView({ block: 'nearest', inline: 'center' });
+        })();
+
         // CSRF token helper for AJAX
         function getCsrfToken() {
             return document.querySelector('meta[name="csrf-token"]').getAttribute('content');
@@ -855,7 +890,7 @@
 
         // Confirm dialog helper
         function confirmAction(message, form) {
-            if (confirm(message || 'Are you sure?')) {
+            if (confirm(message || @json(__('kwtsms::admin.are_you_sure')))) {
                 form.submit();
             }
             return false;
@@ -869,15 +904,14 @@
 
             function update() {
                 var text = textarea.value;
-                var len = text.length;
-                var hasArabic = /[\u0600-\u06FF]/.test(text);
-                var pageSize = hasArabic ? 70 : 160;
-                var pageLabel = hasArabic ? 'AR' : 'EN';
-                var smsCount = len === 0 ? 1 : Math.ceil(len / pageSize);
-                counter.textContent = len + ' chars / ' + smsCount + ' SMS (' + pageLabel + ', ' + pageSize + '/page)';
+                // Same count as the gateway: 160 or 70 for one page, 153 or 67 for each page of a longer text.
+                var gsm = /^[@\u00a3$\u00a5\u00e8\u00e9\u00f9\u00ec\u00f2\u00c7\n\u00d8\u00f8\r\u00c5\u00e5\u0394_\u03a6\u0393\u039b\u03a9\u03a0\u03a8\u03a3\u0398\u039e\u00c6\u00e6\u00df\u00c9 !"#\u00a4%&'()*+,\-.\/0-9:;<=>?\u00a1A-Z\u00c4\u00d6\u00d1\u00dc\u00a7a-z\u00e4\u00f6\u00f1\u00fc\u00e0{}\[\]\\~^|\u20ac]*$/.test(text);
+                var len = gsm ? text.length + (text.match(/[{}\[\]\\~^|\u20ac]/g) || []).length : text.length;
+                var smsCount = len <= (gsm ? 160 : 70) ? 1 : Math.ceil(len / (gsm ? 153 : 67));
+                counter.textContent = @json(__('kwtsms::admin.chars_characters_pages_sms')).replace(':chars', len).replace(':pages', smsCount);
                 counter.className = 'kwt-char-counter';
-                if (len > pageSize * 2) { counter.className += ' danger'; }
-                else if (len > pageSize) { counter.className += ' warning'; }
+                if (smsCount > 2) { counter.className += ' danger'; }
+                else if (smsCount > 1) { counter.className += ' warning'; }
             }
 
             textarea.addEventListener('input', update);
@@ -887,7 +921,7 @@
         // Connect/test connection button
         function testConnection(btn) {
             btn.disabled = true;
-            btn.textContent = 'Connecting...';
+            btn.textContent = @json(__('kwtsms::admin.connecting'));
 
             fetch('{{ route("kwtsms.settings.connect") }}', {
                 method: 'POST',
@@ -902,19 +936,19 @@
             .then(function(data) {
                 btn.disabled = false;
                 if (data.success) {
-                    btn.textContent = 'Connected';
+                    btn.textContent = @json(__('kwtsms::kwtsms.connected'));
                     btn.style.background = 'var(--kwt-success-fill)';
                     var info = document.getElementById('connect-result');
                     if (info) {
-                        info.textContent = 'Balance: ' + (data.balance !== undefined ? data.balance + ' credits' : 'N/A');
+                        info.textContent = @json(__('kwtsms::kwtsms.balance')) + ': ' + (data.balance !== undefined ? data.balance : '-');
                         info.style.display = 'inline';
                     }
                 } else {
-                    btn.textContent = 'Failed';
+                    btn.textContent = @json(__('kwtsms::admin.failed'));
                     btn.style.background = 'var(--kwt-error-fill)';
                     var info2 = document.getElementById('connect-result');
                     if (info2) {
-                        info2.textContent = data.message || 'Connection failed';
+                        info2.textContent = data.message || @json(__('kwtsms::admin.connection_failed'));
                         info2.style.display = 'inline';
                         info2.style.color = 'var(--kwt-error)';
                     }
@@ -922,7 +956,7 @@
             })
             .catch(function() {
                 btn.disabled = false;
-                btn.textContent = 'Error';
+                btn.textContent = @json(__('kwtsms::admin.error'));
                 btn.style.background = 'var(--kwt-error-fill)';
             });
         }

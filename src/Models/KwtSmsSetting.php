@@ -22,12 +22,10 @@ class KwtSmsSetting extends Model
         'is_encrypted',
     ];
 
-    public function casts(): array
-    {
-        return [
-            'is_encrypted' => 'boolean',
-        ];
-    }
+    /** A property, not a method: Laravel 10 reads only the property. @var array<string, string> */
+    protected $casts = [
+        'is_encrypted' => 'boolean',
+    ];
 
     /**
      * Get a setting value by key.

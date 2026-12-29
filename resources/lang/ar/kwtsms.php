@@ -1,17 +1,17 @@
 <?php
 
 return [
-    'settings_saved' => 'تم حفظ الاعدادات بنجاح.',
-    'template_created' => 'تم انشاء القالب بنجاح.',
+    'settings_saved' => 'تم حفظ الإعدادات بنجاح.',
+    'template_created' => 'تم إنشاء القالب بنجاح.',
     'template_updated' => 'تم تحديث القالب.',
     'template_deleted' => 'تم حذف القالب.',
-    'integrations_saved' => 'تم حفظ اعدادات التكامل.',
-    'alerts_saved' => 'تم حفظ اعدادات التنبيهات.',
+    'integrations_saved' => 'تم حفظ إعدادات التكامل.',
+    'alerts_saved' => 'تم حفظ إعدادات التنبيهات.',
     'logs_cleared' => 'تم مسح جميع السجلات.',
 
     // Dashboard
     'dashboard' => 'لوحة التحكم',
-    'settings' => 'الاعدادات',
+    'settings' => 'الإعدادات',
     'templates' => 'القوالب',
     'integrations' => 'التكاملات',
     'logs' => 'السجلات',
@@ -21,22 +21,22 @@ return [
     // Status
     'connected' => 'متصل',
     'not_connected' => 'غير متصل',
-    'enabled' => 'مفعل',
-    'disabled' => 'معطل',
-    'test_mode' => 'وضع الاختبار',
+    'enabled' => 'مفعّل',
+    'disabled' => 'متوقف',
+    'test_mode' => 'الإرسال التجريبي',
     'balance' => 'الرصيد',
-    'credits' => 'رصيد',
+    'credits' => 'نقطة',
 
     // Actions
     'save' => 'حفظ',
-    'cancel' => 'الغاء',
+    'cancel' => 'إلغاء',
     'delete' => 'حذف',
     'edit' => 'تعديل',
-    'create' => 'انشاء',
+    'create' => 'إنشاء',
     'connect' => 'اتصال',
     'test_connection' => 'اختبار الاتصال',
-    'sync_now' => 'مزامنة الان',
-    'send' => 'ارسال',
+    'sync_now' => 'تحديث الآن',
+    'send' => 'إرسال',
     'export' => 'تصدير CSV',
     'clear_logs' => 'مسح جميع السجلات',
 ];

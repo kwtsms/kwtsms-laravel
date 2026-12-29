@@ -28,12 +28,10 @@ class KwtSmsTemplate extends Model
         'is_active',
     ];
 
-    public function casts(): array
-    {
-        return [
-            'is_active' => 'boolean',
-        ];
-    }
+    /** A property, not a method: Laravel 10 reads only the property. @var array<string, string> */
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
 
     /**
      * Scope to only active templates.

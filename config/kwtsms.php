@@ -78,18 +78,8 @@ return [
     |--------------------------------------------------------------------------
     */
     'debug_logging' => env('KWTSMS_DEBUG', false),
+    // Older SMS logs are deleted daily by the scheduler. 0 keeps them.
     'log_retention_days' => env('KWTSMS_LOG_RETENTION', 90),
-
-    /*
-    |--------------------------------------------------------------------------
-    | OTP Settings
-    |--------------------------------------------------------------------------
-    */
-    'otp' => [
-        'expiry_minutes' => env('KWTSMS_OTP_EXPIRY', 5),
-        'resend_cooldown' => env('KWTSMS_OTP_COOLDOWN', 3),
-        'max_attempts_hour' => env('KWTSMS_OTP_MAX_ATTEMPTS', 3),
-    ],
 
     /*
     |--------------------------------------------------------------------------

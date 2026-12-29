@@ -2,6 +2,8 @@
 
 namespace KwtSMS\Laravel\Models;
 
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -27,6 +29,8 @@ use Illuminate\Support\Carbon;
  */
 class KwtSmsLog extends Model
 {
+    use MassPrunable;
+
     protected $table = 'kwtsms_logs';
 
     protected $fillable = [
@@ -49,16 +53,24 @@ class KwtSmsLog extends Model
         'sent_at',
     ];
 
-    public function casts(): array
+    /** Logs older than the retention setting. 0 or less keeps everything. */
+    public function prunable(): Builder
     {
-        return [
-            'api_request' => 'array',
-            'api_response' => 'array',
-            'is_test' => 'boolean',
-            'pages' => 'integer',
-            'points_charged' => 'float',
-            'balance_after' => 'float',
-            'sent_at' => 'datetime',
-        ];
+        $days = (int) config('kwtsms.log_retention_days', 90);
+
+        return $days > 0
+            ? static::query()->where('created_at', '<', now()->subDays($days))
+            : static::query()->whereRaw('1 = 0');
     }
+
+    /** A property, not a method: Laravel 10 reads only the property. @var array<string, string> */
+    protected $casts = [
+        'api_request' => 'array',
+        'api_response' => 'array',
+        'is_test' => 'boolean',
+        'pages' => 'integer',
+        'points_charged' => 'float',
+        'balance_after' => 'float',
+        'sent_at' => 'datetime',
+    ];
 }

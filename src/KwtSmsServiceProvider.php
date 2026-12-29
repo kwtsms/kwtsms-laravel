@@ -6,8 +6,11 @@ use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use KwtSMS\Laravel\Channels\KwtSmsChannel;
+use KwtSMS\Laravel\Console\Commands\KwtSmsSummaryCommand;
 use KwtSMS\Laravel\Console\Commands\KwtSmsSyncCommand;
 use KwtSMS\Laravel\Listeners\KwtSmsEventSubscriber;
+use KwtSMS\Laravel\Models\KwtSmsLog;
+use KwtSMS\Laravel\Services\AdminAlerts;
 use KwtSMS\Laravel\Services\BalanceService;
 use KwtSMS\Laravel\Services\PhoneNormalizer;
 use KwtSMS\Laravel\Services\SmsSender;
@@ -28,6 +31,10 @@ class KwtSmsServiceProvider extends ServiceProvider
             $app->make(BalanceService::class),
         ));
 
+        $this->app->singleton(AdminAlerts::class, fn (Application $app) => new AdminAlerts(
+            $app->make(SmsSender::class),
+        ));
+
         $this->app->singleton(KwtSmsChannel::class, fn (Application $app) => new KwtSmsChannel(
             $app->make(SmsSender::class),
         ));
@@ -40,7 +47,7 @@ class KwtSmsServiceProvider extends ServiceProvider
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
-            $this->commands([KwtSmsSyncCommand::class]);
+            $this->commands([KwtSmsSyncCommand::class, KwtSmsSummaryCommand::class]);
 
             $this->publishes([
                 __DIR__.'/../config/kwtsms.php' => config_path('kwtsms.php'),
@@ -79,6 +86,8 @@ class KwtSmsServiceProvider extends ServiceProvider
 
         $this->callAfterResolving(Schedule::class, function (Schedule $schedule): void {
             $schedule->command('kwtsms:sync')->dailyAt('03:00');
+            $schedule->command('kwtsms:summary')->dailyAt('09:00');
+            $schedule->command('model:prune', ['--model' => [KwtSmsLog::class]])->dailyAt('03:15');
         });
 
         $this->app['events']->subscribe(KwtSmsEventSubscriber::class);
